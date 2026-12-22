@@ -1,0 +1,8 @@
+[mcp_servers.laravel-boost]
+command = "bash"
+args = [
+    "-lc",
+    "cd /home/shirnin/Laravel/lk-buer && exec php artisan boost:mcp"
+]
+enabled = true
+startup_timeout_sec = 30
