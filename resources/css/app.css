@@ -13,5 +13,5 @@
 
 body { @apply bg-slate-50 text-slate-900 antialiased; }
 .shell { @apply mx-auto max-w-6xl px-4 sm:px-8; }
-.caption { @apply mb-1 text-xs font-medium text-slate-600; }
+.caption { @apply mb-0.5 text-xs font-medium leading-tight text-slate-600; }
 :focus-visible { @apply outline-2 outline-offset-2 outline-blue-500; }

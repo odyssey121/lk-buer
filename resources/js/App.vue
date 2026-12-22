@@ -53,10 +53,10 @@ const invoiceUrl = './materials/' + order.invoice.filename;
         </section>
         <h2 class="mb-4 mt-9 text-2xl font-semibold">Состав заявки</h2>
         <ul class="overflow-hidden rounded-xl border border-slate-200 bg-white">
-            <li v-for="(item,i) in order.items" :key="item.id" class="grid gap-3 border-b border-slate-200 p-5 last:border-0 md:grid-cols-[1fr_1.2fr_.8fr] md:gap-6">
+            <li v-for="(item,i) in order.items" :key="item.id" class="grid gap-2 border-b border-slate-200 px-4 py-3 text-sm leading-snug last:border-0 md:grid-cols-[1fr_1.2fr_.8fr] md:gap-5 md:py-2.5">
                 <div><p class="caption">Вы запросили · {{ item.quantity }} {{ item.unit }}</p><p>{{ item.clientName }}</p></div>
                 <div class="border-l-2 border-blue-200 pl-3"><p class="caption">Предложение поставщика</p>
-                    <template v-if="i < priced.length"><p class="font-medium">{{ item.supplierName }}</p><p class="mt-1 text-xs text-slate-600">{{ item.supplierSku }} · Отгрузка: {{ item.shippingEta }}</p></template>
+                    <template v-if="i < priced.length"><p class="font-medium">{{ item.supplierName }}</p><p class="mt-0.5 text-xs leading-snug text-slate-600">{{ item.supplierSku }} · Отгрузка: {{ item.shippingEta }}</p></template>
                     <p v-else class="font-medium text-amber-800">Ожидает подбора</p>
                 </div>
                 <div class="md:text-right"><template v-if="i < priced.length"><p class="caption">Сумма позиции</p><p class="font-semibold tabular-nums">{{ money(item.quantity * item.unitPriceKopecks) }}</p><p class="text-sm text-slate-600">{{ item.quantity }} {{ item.unit }} × {{ money(item.unitPriceKopecks) }}</p></template>
