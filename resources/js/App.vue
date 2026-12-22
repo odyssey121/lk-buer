@@ -20,7 +20,7 @@ const invoiceUrl = './materials/' + order.invoice.filename;
     <header class="bg-white border-b border-slate-200">
         <div class="shell flex items-center justify-between py-5">
             <span class="flex items-center gap-3 font-bold"><span aria-hidden="true" class="rounded-lg bg-blue-700 px-3 py-1 text-xl text-white">К</span> Кабинет покупателя</span>
-            <span class="text-sm text-slate-600">Учебное демо</span>
+            <span class="text-sm text-slate-600">Мои заявки</span>
         </div>
     </header>
     <main class="shell py-8 sm:py-12">
@@ -30,7 +30,7 @@ const invoiceUrl = './materials/' + order.invoice.filename;
                     <p class="mt-2">ИНН {{ order.payer.inn }} · КПП {{ order.payer.kpp }}</p><p>{{ order.payer.address }}</p><p>{{ order.payer.email }}</p>
                 </details>
             </div>
-            <label class="text-xs font-medium text-slate-600">Демо-сценарий
+            <label class="text-xs font-medium text-slate-600">Просмотр этапа
                 <select v-model="selected" class="ml-2 rounded-lg border border-slate-300 bg-white p-2 text-sm text-slate-900">
                     <option v-for="(s,i) in stages" :key="s.label" :value="i">{{ s.label }}</option>
                 </select>
@@ -47,7 +47,7 @@ const invoiceUrl = './materials/' + order.invoice.filename;
                 <p class="mt-1 text-4xl font-semibold tabular-nums">{{ priced.length ? money(total) : 'Уточняется' }}</p>
                 <p class="mt-2 text-sm">В расчёте {{ priced.length }} из {{ order.items.length }} позиций</p>
                 <template v-if="selected === 2"><a :href="invoiceUrl" :download="order.invoice.filename" class="mt-5 block rounded-lg bg-white py-3 text-center font-semibold text-blue-900 hover:bg-blue-50">Скачать счёт · PDF ↓</a>
-                    <p class="mt-3 text-xs">№ {{ order.invoice.number }} · Не оплачен<br>Учебный счёт. Не для оплаты.</p>
+                    <p class="mt-3 text-xs">№ {{ order.invoice.number }} · Не оплачен<br>Счёт носит информационный характер. Не для оплаты.</p>
                 </template>
             </div>
         </section>
