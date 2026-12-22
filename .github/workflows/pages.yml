@@ -1,7 +1,5 @@
 name: Publish buyer portal
 on:
-  push:
-    branches: [master, main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,7 +16,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build:demo
+      - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

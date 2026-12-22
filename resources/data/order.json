@@ -1,10 +1,6 @@
 {
   "number": "853933",
-  "paymentStatus": "unpaid",
-  "processedCount": 9,
-  "totalCount": 10,
   "currency": "RUB",
-  "totalKopecks": 13178600,
   "payer": {
     "name": "ООО Учебный покупатель",
     "inn": "0000000000",
@@ -142,6 +138,5 @@
       "shippingEta": null,
       "status": "pending"
     }
-  ],
-  "processingNote": "Девять позиций подобраны, одна ожидает подбора. Статусы и их представление покупателю продумайте самостоятельно."
+  ]
 }
