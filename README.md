@@ -1,59 +1,31 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Кабинет покупателя
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[Открыть демо](https://odyssey121.github.io/lk-buer/) · [Исходный код](https://github.com/odyssey121/lk-buer)
 
-## About Laravel
+Vue 3 связывает этап обработки, подобранные товары и текущий итог. Tailwind CSS 4 отвечает за адаптивную компоновку, Vite собирает одну страницу для Laravel и для статического хостинга.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Как читать заявку
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Переключатель «Демо-сценарий» показывает последовательные снимки одной заявки. Сначала компания подтверждает получение десяти строк. Во время подбора появляются три предложения с ценами и сроками. Основной сценарий показывает следующий результат — доступный счёт по девяти строкам. Для тройника DN160/110 подбор продолжается.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Каждая строка объединяет запрос покупателя и соответствующее предложение поставщика по идентификатору позиции. В расчёт входят только оценённые строки. Суммы вычисляются в копейках как произведение количества и цены. Итог девяти строк равен 131 786 ₽. Срок отгрузки отсчитывается после оплаты. Статус оплаты указан у документа и сохраняется при скачивании.
 
-## Learning Laravel
+## Локальный запуск
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Из корня проекта с Node.js 22.12+ выполните:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```sh
+npm ci
+npm run build:demo
+python3 -m http.server 4173 --directory demo-build
+```
 
-## Laravel Sponsors
+Откройте http://localhost:4173. Для обновления статической версии повторите команду сборки. PDF входит в статическую сборку. Для Laravel с установленными зависимостями и настроенным .env используйте `./vendor/bin/sail up -d`, `./vendor/bin/sail artisan migrate` и `npm run build`.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Публикация
 
-### Premium Partners
+В настройках GitHub Pages выберите GitHub Actions. Отправьте исходники в master или main. Workflow устанавливает пакеты из lock-файла, собирает demo-build и публикует его вместе с учебным PDF. После завершения откройте ссылку из окружения github-pages и проверьте скачивание документа.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Границы прототипа
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Учебный JSON и PDF поставляются с приложением. Более ранние состояния смоделированы из исходной заявки. Оплата, обмен с учётной системой и авторизация в публичном демо отсутствуют. Laravel Sail и PostgreSQL доступны для локальной разработки. При подготовке интерфейса, кода и проверок использован AI.

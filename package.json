@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "build:demo": "vite build --config vite.demo.config.js && mkdir -p demo-build/materials && cp public/materials/invoice-demo.pdf demo-build/materials/"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
